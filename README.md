@@ -78,3 +78,9 @@ public/
 - Las fuentes (Fraunces + Manrope) se cargan desde Google Fonts en `index.html`.
 - Sin backend: un próximo paso natural es reemplazar `src/lib/*-data.ts` por
   llamadas a una API manteniendo los mismos tipos y funciones.
+
+## Idioma
+
+- **Código en inglés:** nombres de variables, funciones, clases, componentes, paquetes, archivos, commits, ramas, comentarios técnicos y la documentación de desarrollo.
+- **Excepciones en español:** los códigos de error y los enums (por ejemplo `PENDIENTE`, `DEBITO`, `PAGO_SUPERA_SALDO`) se mantienen en español, igual que en la carpeta `Plan/`.
+- **Mensajes para el cliente en español:** textos de la interfaz, avisos, validaciones que ve el usuario, mensajes de error mostrados en pantalla y respuestas del asistente de WhatsApp.

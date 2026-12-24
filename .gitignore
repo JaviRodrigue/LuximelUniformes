@@ -10,7 +10,7 @@ coverage/
 *.tsbuildinfo
 
 # Build y dependencias del backend (Maven / Spring Boot)
-backend/target/
+target/
 *.class
 *.jar
 *.war
@@ -70,5 +70,10 @@ Thumbs.db
 desktop.ini
 $RECYCLE.BIN/
 
+# Metadatos de IDE (Eclipse workspace dentro de backend/)
+.metadata/
+
 # Plan del backend
 Plan/
+
+.metadata
