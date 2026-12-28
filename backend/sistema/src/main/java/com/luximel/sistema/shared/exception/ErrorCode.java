@@ -39,6 +39,7 @@ public enum ErrorCode {
 	PAGO_NO_FACTURADO("El pago no está marcado como facturado en ARCA"),
 
 	CLIENTE_NO_ENCONTRADO("No existe el cliente indicado"),
+	CLIENTE_DUPLICADO("Ya existe un cliente con el teléfono {0}"),
 	CONFIRMACION_ELIMINAR_INVALIDA("Para eliminar el cliente, escribí la palabra eliminar"),
 	TELEFONO_INVALIDO("El teléfono no es un número argentino válido"),
 
