@@ -7,6 +7,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import com.luximel.sistema.shared.util.PhoneNumber;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -29,7 +30,7 @@ public class Customer {
 	private String name;
 
 	@Column(unique = true, length = 20)
-	private String phone;
+	private PhoneNumber phone;
 
 	@Column(length = 200)
 	private String socialNetworks;
