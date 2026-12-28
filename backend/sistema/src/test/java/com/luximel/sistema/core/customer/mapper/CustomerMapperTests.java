@@ -28,9 +28,9 @@ class CustomerMapperTests {
 
 		var response = mapper.toResponse(customer);
 
-		assertThat(response.telefono()).isEqualTo("+54 9 351 555-0142");
-		assertThat(response.telefonoE164()).isEqualTo("+5493515550142");
-		assertThat(response.nombre()).isEqualTo("Marina LÃ³pez");
+		assertThat(response.phone()).isEqualTo("+54 9 351 555-0142");
+		assertThat(response.phoneE164()).isEqualTo("+5493515550142");
+		assertThat(response.name()).isEqualTo("Marina LÃ³pez");
 	}
 
 	@Test
@@ -45,8 +45,8 @@ class CustomerMapperTests {
 
 		var response = mapper.toResponse(customer);
 
-		assertThat(response.telefono()).isNull();
-		assertThat(response.telefonoE164()).isNull();
+		assertThat(response.phone()).isNull();
+		assertThat(response.phoneE164()).isNull();
 	}
 
 }

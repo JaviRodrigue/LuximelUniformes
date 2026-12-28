@@ -2,16 +2,16 @@ package com.luximel.sistema.core.customer.mapper;
 
 import org.springframework.stereotype.Component;
 
-import com.luximel.sistema.core.customer.dto.DtoCustomerDetalle;
+import com.luximel.sistema.core.customer.dto.CustomerDetailResponse;
 import com.luximel.sistema.core.customer.model.Customer;
 import com.luximel.sistema.shared.util.PhoneNumber;
 
 @Component
 public class CustomerMapper {
 
-	public DtoCustomerDetalle toResponse(Customer customer) {
+	public CustomerDetailResponse toResponse(Customer customer) {
 		PhoneNumber phone = customer.getPhone();
-		return new DtoCustomerDetalle(
+		return new CustomerDetailResponse(
 				customer.getId(),
 				customer.getName(),
 				phone == null ? null : phone.formatted(),

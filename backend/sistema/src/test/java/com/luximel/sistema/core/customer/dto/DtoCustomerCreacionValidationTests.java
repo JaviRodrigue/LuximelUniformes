@@ -19,14 +19,14 @@ class DtoCustomerCreacionValidationTests {
 
 	@Test
 	void acceptsValidRequest() {
-		var request = new DtoCustomerCreacion("Marina LÃ³pez", "351 555-0142", "@marina");
+		var request = new CustomerCreateRequest("Marina LÃ³pez", "351 555-0142", "@marina");
 
 		assertThat(validator.validate(request)).isEmpty();
 	}
 
 	@Test
 	void rejectsBlankName() {
-		var request = new DtoCustomerCreacion(" ", null, null);
+		var request = new CustomerCreateRequest(" ", null, null);
 
 		assertThat(validator.validate(request)).isNotEmpty()
 				.allSatisfy(v -> assertThat(v.getPropertyPath().toString()).isEqualTo("nombre"));
@@ -34,21 +34,21 @@ class DtoCustomerCreacionValidationTests {
 
 	@Test
 	void rejectsNameShorterThanTwoCharacters() {
-		var request = new DtoCustomerCreacion("A", null, null);
+		var request = new CustomerCreateRequest("A", null, null);
 
 		assertThat(validator.validate(request)).hasSize(1);
 	}
 
 	@Test
 	void rejectsNameLongerThan120Characters() {
-		var request = new DtoCustomerCreacion("A".repeat(121), null, null);
+		var request = new CustomerCreateRequest("A".repeat(121), null, null);
 
 		assertThat(validator.validate(request)).hasSize(1);
 	}
 
 	@Test
 	void rejectsSocialNetworksLongerThan200Characters() {
-		var request = new DtoCustomerCreacion("Marina", null, "a".repeat(201));
+		var request = new CustomerCreateRequest("Marina", null, "a".repeat(201));
 
 		assertThat(validator.validate(request)).extracting(v -> v.getPropertyPath().toString())
 				.containsExactly("redesSociales");
