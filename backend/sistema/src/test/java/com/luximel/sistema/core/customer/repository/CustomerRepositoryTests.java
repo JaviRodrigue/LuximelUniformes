@@ -47,6 +47,16 @@ class CustomerRepositoryTests {
 	}
 
 	@Test
+	void findsCustomerIgnoringAccentsAndCase() {
+		save("Julián Pérez", "351 555-0110");
+
+		assertThat(repository.search("%perez%", null, PageRequest.of(0, 20)).getContent())
+				.extracting(Customer::getName).containsExactly("Julián Pérez");
+		assertThat(repository.search("%JULIAN%", null, PageRequest.of(0, 20)).getContent())
+				.extracting(Customer::getName).containsExactly("Julián Pérez");
+	}
+
+	@Test
 	void rejectsDuplicatedPhoneAtDatabaseLevel() {
 		save("Marina López", "351 555-0142");
 

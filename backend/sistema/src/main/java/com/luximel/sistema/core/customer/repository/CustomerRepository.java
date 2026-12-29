@@ -19,13 +19,13 @@ public interface CustomerRepository extends JpaRepository<Customer, UUID> {
 
 	@Query(value = """
 			SELECT * FROM customer c
-			WHERE c.name ILIKE :nombre
+			WHERE unaccent(c.name) ILIKE unaccent(CAST(:nombre AS text))
 			   OR (CAST(:telefono AS text) IS NOT NULL AND c.phone LIKE CAST(:telefono AS text))
 			ORDER BY c.name
 			""",
 			countQuery = """
 			SELECT count(*) FROM customer c
-			WHERE c.name ILIKE :nombre
+			WHERE unaccent(c.name) ILIKE unaccent(CAST(:nombre AS text))
 			   OR (CAST(:telefono AS text) IS NOT NULL AND c.phone LIKE CAST(:telefono AS text))
 			""",
 			nativeQuery = true)
