@@ -10,6 +10,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
 import com.luximel.sistema.shared.config.TraceIdFilter;
 import com.luximel.sistema.shared.exception.DomainExceptions.DominioException;
@@ -43,6 +44,12 @@ public class GlobalExceptionHandler {
 				.map(this::detalle)
 				.toList();
 		return respuesta(422, ErrorCode.VALIDACION_FALLIDA, null, null, detalles);
+	}
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<ApiError> handleParametroInvalido(MethodArgumentTypeMismatchException ex) {
+		log.info("Parámetro con tipo inválido: {}", ex.getName());
+		return respuesta(422, ErrorCode.VALIDACION_FALLIDA, null, ex.getName(), List.of());
 	}
 
 	@ExceptionHandler(HttpMessageNotReadableException.class)
