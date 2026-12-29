@@ -77,7 +77,7 @@ public class CustomerService {
 		Customer customer = findById(id);
 
 		PhoneNumber newPhone = parsePhone(request.phone());
-		
+
 		checkDuplicatedPhone(newPhone, id);
 		String previousName = customer.getName();
 		PhoneNumber previousPhone = customer.getPhone();
@@ -106,7 +106,7 @@ public class CustomerService {
 	}
 
 	@Transactional(readOnly = true)
-	public CustomerDetailResponse get(UUID id) {;
+	public CustomerDetailResponse get(UUID id) {
 		return mapper.toResponse(findById(id));
 	}
 

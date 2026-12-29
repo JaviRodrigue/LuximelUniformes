@@ -31,7 +31,7 @@ class CustomerRepositoryTests {
 		save("Marina López", "351 555-0142");
 		save("Julián Pérez", "351 555-0110");
 
-		var pagina = repository.search("%%", "%5550%", PageRequest.of(0, 20));
+		var pagina = repository.search("%zzz%", "%0142%", PageRequest.of(0, 20));
 
 		assertThat(pagina.getContent()).extracting(Customer::getName).containsExactly("Marina López");
 	}
