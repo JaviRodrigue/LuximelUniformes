@@ -29,9 +29,11 @@ public class ProductMapper {
 				.sorted(Comparator.comparing(ProductVariant::getSize, SIZE_COMPARATOR))
 				.map(variantMapper::toResponse)
 				.toList();
+
 		int totalStock = product.getVariants().stream()
 				.mapToInt(ProductVariant::getStock)
 				.sum();
+
 		return new ProductDetailResponse(
 				product.getId(),
 				product.getCode(),
@@ -62,12 +64,16 @@ public class ProductMapper {
 		if (normalizedSize.equals("UNICO")) {
 			return 0;
 		}
+		//con \\d+ comprueba si el talle esta compuesto por unicamente por numeros
+		//\\d indica un digito entre 0 y 9, y el + indica que puede haber uno o mas digitos
 		if (normalizedSize.matches("\\d+")) {
 			return 1;
 		}
+		//si el talle esta compuesto por letras, se considera un talle de grupo 2
 		if (LETTER_SIZES.contains(normalizedSize)) {
 			return 2;
 		}
+		//si no retorno un talle especial
 		return 3;
 	}
 
